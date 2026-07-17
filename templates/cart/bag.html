@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+        🛍 My Shopping Bag
+    </h2>
+
+    {% if cart_items %}
+
+    <table class="table table-bordered align-middle">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for item in cart_items %}
+
+            <tr>
+
+                <td>
+                    <img src="{{ item.product.image.url }}" width="120">
+                </td>
+
+                <td>
+                    {{ item.product.name }}
+                </td>
+
+                <td>
+                    ₹{{ item.product.price }}
+                </td>
+
+                <td>
+                    {{ item.quantity }}
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <!-- Buy Now Button -->
+    <div class="text-end mt-4">
+
+        <a href="{% url 'payment' %}" class="btn btn-success btn-lg">
+            Buy Now
+        </a>
+
+    </div>
+
+    {% else %}
+
+        <h3>Your Shopping Bag is Empty.</h3>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

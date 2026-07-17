@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Payment</h2>
+
+<h3>{{ product.name }}</h3>
+
+<p>Amount : ₹{{ product.price }}</p>
+
+<h4>Select Payment Method</h4>
+
+<form>
+
+    <input type="radio" name="payment"> PhonePe <br><br>
+
+    <input type="radio" name="payment"> Google Pay <br><br>
+
+    <input type="radio" name="payment"> Paytm <br><br>
+
+    <button class="btn btn-success">
+        Pay Now
+    </button>
+
+</form>
+
+{% endblock %}

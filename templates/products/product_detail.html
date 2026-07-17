@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row">
+
+        <!-- Product Image -->
+        <div class="col-md-5">
+
+            <img src="{{ product.image.url }}"
+                 class="img-fluid rounded shadow"
+                 alt="{{ product.name }}">
+
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-7">
+
+            <h2>{{ product.name }}</h2>
+
+            <h3 class="text-success mt-3">
+                ₹{{ product.price }}
+            </h3>
+
+            <hr>
+
+            <h5>Category</h5>
+
+            <p>{{ product.category }}</p>
+
+            <h5>Description</h5>
+
+            <p>{{ product.description }}</p>
+
+            <h5>Stock Available</h5>
+
+            {% if product.stock > 0 %}
+
+                <span class="badge bg-success">
+                    In Stock ({{ product.stock }})
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-danger">
+                    Out of Stock
+                </span>
+
+            {% endif %}
+
+            <br><br>
+
+            <!-- Add To Bag -->
+
+            <a href="{% url 'add_to_bag' product.id %}"
+               class="btn btn-warning btn-lg">
+
+                Add To Bag
+
+            </a>
+
+            <!-- Buy Now -->
+
+            <a href="{% url 'payment' %}"
+               class="btn btn-success btn-lg ms-2">
+
+                Buy Now
+
+            </a>
+
+            <br><br>
+
+            <!-- Back Button -->
+
+            <a href="{% url 'product_list' %}"
+               class="btn btn-secondary">
+
+                ← Back to Products
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

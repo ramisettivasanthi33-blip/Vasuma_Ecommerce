@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Our Products</h2>
+
+<div class="products">
+
+{% for product in products %}
+
+<div class="card">
+
+    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+    <h3>{{ product.name }}</h3>
+
+    <p>₹{{ product.price }}</p>
+
+    <a href="{% url 'product_detail' product.id %}">
+        <button>View Product</button>
+    </a>
+
+</div>
+
+{% empty %}
+
+<p>No products available.</p>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

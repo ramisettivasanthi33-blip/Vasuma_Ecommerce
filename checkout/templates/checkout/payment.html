@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="mb-4 text-center">
+            Select Payment Method
+        </h2>
+
+        <form action="{% url 'success' %}" method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-check border rounded p-3 mb-3">
+                <input class="form-check-input"
+                       type="radio"
+                       name="payment"
+                       value="Google Pay"
+                       required>
+
+                <label class="form-check-label">
+                    Google Pay
+                </label>
+            </div>
+
+            <div class="form-check border rounded p-3 mb-3">
+                <input class="form-check-input"
+                       type="radio"
+                       name="payment"
+                       value="PhonePe">
+
+                <label class="form-check-label">
+                    PhonePe
+                </label>
+            </div>
+
+            <div class="form-check border rounded p-3 mb-3">
+                <input class="form-check-input"
+                       type="radio"
+                       name="payment"
+                       value="Paytm">
+
+                <label class="form-check-label">
+                    Paytm
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+                Proceed to Pay
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
